@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduPlay — 让学习变成游戏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-primary:    #4F46E5;
+  --color-on-primary: #FFFFFF;
+  --color-secondary:  #818CF8;
+  --color-accent:     #EA580C;
+  --color-background: #EEF2FF;
+  --color-foreground: #1E1B4B;
+  --color-muted:      #EBEEF8;
+  --color-border:     #C7D2FE;
+  --color-destructive:#DC2626;
+  --color-ring:       #4F46E5;
+
+  --radius-sm:  12px;
+  --radius-md:  18px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-pill:9999px;
+
+  --shadow-clay:
+    0 2px 0 2px rgba(79,70,229,.18),
+    0 6px 20px rgba(79,70,229,.14),
+    inset 0 1px 0 rgba(255,255,255,.6);
+  --shadow-clay-accent:
+    0 2px 0 2px rgba(234,88,12,.2),
+    0 6px 20px rgba(234,88,12,.18),
+    inset 0 1px 0 rgba(255,255,255,.55);
+  --shadow-card:
+    0 3px 0 3px rgba(79,70,229,.12),
+    0 8px 28px rgba(79,70,229,.10),
+    inset 0 1px 0 rgba(255,255,255,.7);
+  --transition: 200ms ease-out;
+
+  --font-heading: 'Fredoka', sans-serif;
+  --font-body:    'Nunito', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ── Utilities ───────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* ── Clay Button ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 600; font-size: 1rem;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  position: relative;
+  white-space: nowrap;
+}
+.btn:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: #3730A3;
+  box-shadow: var(--shadow-clay);
+}
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 2px 0 2px rgba(79,70,229,.22), 0 10px 32px rgba(79,70,229,.2), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn-primary:active { transform: translateY(1px) scale(.99); }
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: #C2410C;
+  box-shadow: var(--shadow-clay-accent);
+  font-size: 1.1rem;
+  padding: 16px 36px;
+}
+.btn-accent:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 2px 0 2px rgba(234,88,12,.26), 0 12px 36px rgba(234,88,12,.24), inset 0 1px 0 rgba(255,255,255,.55); }
+.btn-accent:active { transform: translateY(1px) scale(.99); }
+
+.btn-outline {
+  background: #fff;
+  color: var(--color-primary);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+.btn-outline:hover { background: var(--color-muted); transform: translateY(-2px); }
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(238,242,255,.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 3px solid var(--color-border);
+  box-shadow: 0 2px 16px rgba(79,70,229,.08);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--color-primary);
+}
+.nav-logo-icon {
+  width: 40px; height: 40px;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+  border: 3px solid #3730A3;
+  box-shadow: var(--shadow-clay);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-icon svg { width: 22px; height: 22px; }
+.nav-links {
+  display: flex; align-items: center; gap: 8px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body); font-weight: 600; font-size: .95rem;
+  color: var(--color-foreground);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  transition: background var(--transition), color var(--transition);
+}
+.nav-links a:hover { background: var(--color-muted); color: var(--color-primary); }
+.nav-links a:focus-visible { outline: 3px solid var(--color-ring); }
+.nav-cta { display: flex; align-items: center; gap: 10px; }
+
+/* Hamburger */
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; border-radius: 10px; }
+.hamburger:focus-visible { outline: 3px solid var(--color-ring); }
+.hamburger span {
+  display: block; width: 24px; height: 3px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  margin: 5px 0;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta .btn-outline { display: none; }
+  .hamburger { display: block; }
+}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero {
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(129,140,248,.22) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 10% 80%, rgba(234,88,12,.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Floating blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: .55;
+  animation: floatBlob 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.blob-1 { width: 80px; height: 80px; background: #818CF8; top: 10%; left: 5%; animation-delay: 0s; }
+.blob-2 { width: 50px; height: 50px; background: #EA580C; top: 20%; right: 8%; animation-delay: 1.2s; opacity: .45; }
+.blob-3 { width: 60px; height: 60px; background: #4F46E5; bottom: 20%; left: 12%; animation-delay: 2.4s; }
+.blob-4 { width: 40px; height: 40px; background: #FCD34D; bottom: 30%; right: 6%; animation-delay: .8s; }
+
+@keyframes floatBlob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 16px;
+  font-family: var(--font-body); font-weight: 700; font-size: .85rem;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+.badge-dot { width: 8px; height: 8px; background: #22C55E; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.4);opacity:.7;} }
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-foreground);
+  margin-bottom: 20px;
+}
+.hero-title span { color: var(--color-primary); }
+.hero-title em { color: var(--color-accent); font-style: normal; }
+
+.hero-desc {
+  font-size: 1.1rem; font-weight: 500;
+  color: #4B4680;
+  max-width: 480px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+
+.hero-stats {
+  display: flex; gap: 28px; flex-wrap: wrap;
+}
+.stat-item {
+  background: #fff;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  min-width: 90px;
+}
+.stat-number { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--color-primary); }
+.stat-label { font-size: .78rem; font-weight: 600; color: #6B7280; margin-top: 2px; }
+
+/* Device Mockup */
+.hero-device {
+  position: relative; display: flex; justify-content: center; align-items: center;
+}
+.device-phone {
+  width: 260px;
+  background: #fff;
+  border-radius: 36px;
+  border: 4px solid #3730A3;
+  box-shadow:
+    0 4px 0 4px rgba(79,70,229,.18),
+    0 16px 48px rgba(79,70,229,.18),
+    inset 0 2px 0 rgba(255,255,255,.8);
+  overflow: hidden;
+  position: relative; z-index: 2;
+  animation: deviceFloat 5s ease-in-out infinite;
+}
+@keyframes deviceFloat {
+  0%,100%{transform:translateY(0) rotate(-1deg);}
+  50%{transform:translateY(-14px) rotate(1deg);}
+}
+.device-notch {
+  width: 90px; height: 20px;
+  background: #1E1B4B;
+  border-radius: 0 0 16px 16px;
+  margin: 0 auto 0;
+}
+.device-screen { padding: 0; }
+.device-screen img { width: 100%; display: block; }
+
+.device-card-float {
+  position: absolute;
+  background: #fff;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-body); font-size: .82rem; font-weight: 700;
+  color: var(--color-foreground);
+  display: flex; align-items: center; gap: 8px;
+  animation: cardFloat 4s ease-in-out infinite;
+  white-space: nowrap;
+}
+.card-float-1 { top: 10%; right: -10%; animation-delay: .5s; }
+.card-float-2 { bottom: 15%; left: -12%; animation-delay: 1.8s; }
+@keyframes cardFloat {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+.float-icon {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-device { order: -1; }
+  .hero-desc { margin: 0 auto 36px; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .card-float-1 { right: 0%; }
+  .card-float-2 { left: 0%; }
+}
+@media (max-width: 480px) {
+  .hero { padding: 48px 0 40px; }
+  .device-phone { width: 200px; }
+  .card-float-1, .card-float-2 { display: none; }
+}
+
+/* ── SECTION TITLES ──────────────────────────────────────── */
+.section-label {
+  display: inline-block;
+  background: var(--color-muted);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 16px;
+  font-family: var(--font-body); font-weight: 700; font-size: .8rem;
+  color: var(--color-primary);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-foreground);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.section-title span { color: var(--color-primary); }
+.section-subtitle {
+  font-size: 1rem; font-weight: 500; color: #4B4680;
+  max-width: 520px; line-height: 1.65;
+}
+
+/* ── COURSES ─────────────────────────────────────────────── */
+.courses { padding: 80px 0; }
+.section-header { text-align: center; margin-bottom: 52px; }
+.section-header .section-subtitle { margin: 0 auto; }
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.course-card {
+  background: #fff;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.course-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow:
+    0 4px 0 3px rgba(79,70,229,.16),
+    0 18px 48px rgba(79,70,229,.16),
+    inset 0 2px 0 rgba(255,255,255,.8);
+}
+.course-card:focus-within { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+
+.course-thumb {
+  position: relative; overflow: hidden;
+  height: 180px;
+}
+.course-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms ease; }
+.course-card:hover .course-thumb img { transform: scale(1.04); }
+
+.course-tag {
+  position: absolute; top: 12px; left: 12px;
+  font-family: var(--font-body); font-size: .75rem; font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid;
+}
+.tag-math    { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.tag-science { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+.tag-english { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+.tag-art     { background: #FDF4FF; color: #7E22CE; border-color: #E9D5FF; }
+
+.course-body { padding: 20px 22px 22px; }
+.course-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.course-level {
+  font-size: .75rem; font-weight: 700; color: #6B7280;
+  background: var(--color-muted); border-radius: var(--radius-pill);
+  padding: 2px 10px; border: 2px solid var(--color-border);
+}
+.course-rating { display: flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 700; color: #D97706; }
+.stars { display: flex; gap: 1px; }
+.stars svg { width: 13px; height: 13px; fill: #F59E0B; }
+
+.course-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem; font-weight: 600;
+  color: var(--color-foreground);
+  margin-bottom: 6px; line-height: 1.3;
+}
+.course-desc { font-size: .87rem; color: #4B4680; margin-bottom: 16px; line-height: 1.55; }
+.course-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 2px dashed var(--color-border);
+  padding-top: 14px;
+}
+.course-info { display: flex; gap: 14px; }
+.course-info-item { display: flex; align-items: center; gap: 5px; font-size: .78rem; font-weight: 600; color: #6B7280; }
+.course-info-item svg { width: 14px; height: 14px; opacity: .7; }
+.course-price { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); }
+.course-price small { font-size: .75rem; font-weight: 500; color: #9CA3AF; text-decoration: line-through; margin-right: 4px; }
+
+@media (max-width: 900px) { .courses-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .courses-grid { grid-template-columns: 1fr; } }
+
+/* ── FEATURES STRIP ──────────────────────────────────────── */
+.features-strip {
+  background: var(--color-primary);
+  border-top: 3px solid #3730A3;
+  border-bottom: 3px solid #3730A3;
+  padding: 52px 0;
+  position: relative;
+  overflow: hidden;
+}
+.features-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(129,140,248,.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.feature-item {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+  background: rgba(255,255,255,.1);
+  border: 3px solid rgba(255,255,255,.2);
+  border-radius: var(--radius-xl);
+  padding: 28px 20px;
+  box-shadow: 0 2px 0 2px rgba(55,48,163,.3), inset 0 1px 0 rgba(255,255,255,.15);
+  transition: transform var(--transition), background var(--transition);
+  cursor: default;
+}
+.feature-item:hover { transform: translateY(-4px); background: rgba(255,255,255,.16); }
+.feature-icon-wrap {
+  width: 56px; height: 56px;
+  background: rgba(255,255,255,.2);
+  border: 3px solid rgba(255,255,255,.35);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 0 2px rgba(55,48,163,.2), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.feature-icon-wrap svg { width: 26px; height: 26px; color: #fff; }
+.feature-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: #fff; }
+.feature-desc { font-size: .83rem; color: rgba(255,255,255,.78); line-height: 1.55; }
+
+@media (max-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 400px) { .features-grid { grid-template-columns: 1fr; } }
+
+/* ── SCREENSHOTS / APP PREVIEW ───────────────────────────── */
+.screenshots { padding: 80px 0; }
+.screenshots-wrap {
+  display: flex; gap: 24px; align-items: flex-end;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.screenshot-item {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.screenshot-item:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 4px 0 3px rgba(79,70,229,.14), 0 20px 44px rgba(79,70,229,.14); }
+.screenshot-item img { width: 100%; display: block; height: 360px; object-fit: cover; }
+.screenshot-label {
+  padding: 12px 14px;
+  font-family: var(--font-body); font-size: .83rem; font-weight: 700;
+  color: var(--color-foreground); text-align: center;
+}
+
+/* ── REVIEWS ─────────────────────────────────────────────── */
+.reviews { padding: 80px 0; background: #fff; border-top: 3px solid var(--color-border); border-bottom: 3px solid var(--color-border); }
+.reviews-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 48px; flex-wrap: wrap; gap: 24px;
+}
+.reviews-aggregate {
+  display: flex; align-items: center; gap: 20px;
+  background: var(--color-muted);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 28px;
+  box-shadow: var(--shadow-card);
+}
+.agg-score { font-family: var(--font-heading); font-size: 3.2rem; font-weight: 700; color: var(--color-primary); line-height: 1; }
+.agg-info {}
+.agg-stars { display: flex; gap: 2px; margin-bottom: 4px; }
+.agg-stars svg { width: 18px; height: 18px; fill: #F59E0B; }
+.agg-count { font-size: .83rem; font-weight: 600; color: #6B7280; }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.review-card {
+  background: var(--color-background);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: 0 4px 0 3px rgba(79,70,229,.14), 0 16px 40px rgba(79,70,229,.12); }
+.review-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.review-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  box-shadow: var(--shadow-clay);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.reviewer-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-foreground); }
+.reviewer-meta { font-size: .78rem; font-weight: 600; color: #6B7280; }
+.review-stars { display: flex; gap: 2px; margin-bottom: 12px; }
+.review-stars svg { width: 15px; height: 15px; fill: #F59E0B; }
+.review-text { font-size: .9rem; line-height: 1.65; color: #374151; }
+.review-quote-mark { font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-secondary); line-height: .8; margin-bottom: 4px; opacity: .5; }
+
+@media (max-width: 900px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+/* ── DOWNLOAD / CTA SECTION ──────────────────────────────── */
+.download-cta {
+  padding: 90px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.download-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 30% 50%, rgba(79,70,229,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 75% 40%, rgba(234,88,12,.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-card {
+  background: #fff;
+  border: 3px solid var(--color-border);
+  border-radius: 40px;
+  padding: 64px 48px;
+  box-shadow:
+    0 4px 0 4px rgba(79,70,229,.12),
+    0 20px 60px rgba(79,70,229,.12),
+    inset 0 2px 0 rgba(255,255,255,.9);
+  max-width: 800px; margin: 0 auto;
+  position: relative;
+}
+.cta-emoji-row {
+  font-size: 2.5rem; margin-bottom: 24px; letter-spacing: 8px;
+}
+/* Use SVG icons instead of emojis for actual icons */
+.cta-icon-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 28px; }
+.cta-icon-chip {
+  width: 52px; height: 52px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid;
+  box-shadow: 0 2px 0 2px rgba(79,70,229,.12), inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+.cta-title {
+  font-family: var(--font-heading); font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700;
+  color: var(--color-foreground); margin-bottom: 16px; line-height: 1.2;
+}
+.cta-title span { color: var(--color-primary); }
+.cta-desc { font-size: 1rem; color: #4B4680; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+.store-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
+.store-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--color-foreground);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: var(--radius-lg);
+  border: 3px solid #111;
+  box-shadow: 0 3px 0 3px rgba(30,27,75,.3), 0 8px 24px rgba(30,27,75,.2), inset 0 1px 0 rgba(255,255,255,.1);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.store-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 4px 0 3px rgba(30,27,75,.35), 0 14px 36px rgba(30,27,75,.25), inset 0 1px 0 rgba(255,255,255,.1); }
+.store-btn:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+.store-btn-text small { display: block; font-size: .7rem; color: rgba(255,255,255,.7); font-weight: 500; }
+.store-btn-text strong { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600; }
+
+.cta-divider { display: flex; align-items: center; gap: 16px; margin: 0 auto 32px; max-width: 300px; }
+.cta-divider::before, .cta-divider::after { content: ''; flex: 1; height: 2px; background: var(--color-border); border-radius: 1px; }
+.cta-divider span { font-size: .8rem; font-weight: 700; color: #9CA3AF; white-space: nowrap; }
+
+.cta-web-btn-wrap { display: flex; justify-content: center; gap: 12px; }
+
+.cta-trust {
+  display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+  margin-top: 36px;
+}
+.trust-item { display: flex; align-items: center; gap: 6px; font-size: .83rem; font-weight: 600; color: #6B7280; }
+.trust-item svg { width: 16px; height: 16px; color: var(--color-primary); }
+
+@media (max-width: 600px) {
+  .cta-card { padding: 44px 24px; border-radius: 28px; }
+  .store-buttons { flex-direction: column; align-items: center; }
+}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  background: var(--color-foreground);
+  color: rgba(255,255,255,.7);
+  padding: 52px 0 32px;
+  border-top: 3px solid #3730A3;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px;
+  margin-bottom: 44px;
+}
+.footer-brand-desc { font-size: .9rem; line-height: 1.65; margin-top: 12px; max-width: 240px; }
+.footer-col h4 {
+  font-family: var(--font-heading); font-size: 1rem; font-weight: 600;
+  color: #fff; margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-col a {
+  color: rgba(255,255,255,.65); text-decoration: none;
+  font-size: .88rem; font-weight: 500;
+  transition: color var(--transition);
+}
+.footer-col a:hover { color: var(--color-secondary); }
+.footer-col a:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; border-radius: 3px; }
+.footer-bottom {
+  border-top: 2px solid rgba(255,255,255,.1);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  font-size: .83rem;
+}
+.footer-logo { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* ── Star helper ─────────────────────────────────────────── */
+.star-svg { display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAV ═══════════════════════ -->
+<nav aria-label="主导航">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo" aria-label="EduPlay 首页">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#fff">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+        </svg>
+      </div>
+      EduPlay
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#courses">课程</a></li>
+      <li><a href="#features">功能</a></li>
+      <li><a href="#reviews">评价</a></li>
+      <li><a href="#download">下载</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#" class="btn btn-outline" style="padding:10px 22px;font-size:.9rem;">登录</a>
+      <a href="#download" class="btn btn-primary" style="padding:10px 22px;font-size:.9rem;">免费开始</a>
+    </div>
+
+    <button class="hamburger" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ══════════════════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="blob blob-4" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge" aria-label="当前在线 5万+ 学生">
+        <div class="badge-dot" aria-hidden="true"></div>
+        现在有 50,000+ 学生在线学习
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        让每个孩子<br>
+        <span>爱上</span>学习，<br>
+        <em>超越</em>自己
+      </h1>
+
+      <p class="hero-desc">
+        EduPlay 把课程变成冒险——互动关卡、即时反馈、趣味徽章，孩子主动坐下来学习，家长不再催。
+      </p>
+
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-accent">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          免费下载 App
+        </a>
+        <a href="#courses" class="btn btn-outline">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+          观看演示
+        </a>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="平台数据">
+        <div class="stat-item" role="listitem">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">活跃学生</div>
+        </div>
+        <div class="stat-item" role="listitem">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">精品课程</div>
+        </div>
+        <div class="stat-item" role="listitem">
+          <div class="stat-number">4.9</div>
+          <div class="stat-label">平均评分</div>
+        </div>
+        <div class="stat-item" role="listitem">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">满意度</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Device Mockup -->
+    <div class="hero-device" aria-hidden="true">
+      <div class="device-card-float card-float-1">
+        <div class="float-icon" style="background:#EFF6FF;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="#1D4ED8"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+        </div>
+        关卡解锁！+250 XP
+      </div>
+
+      <div class="device-phone">
+        <div class="device-notch"></div>
+        <div class="device-screen">
+          <img src="https://placehold.co/252x440/4F46E5/ffffff?text=EduPlay+App" alt="EduPlay 应用截图" loading="eager" />
+        </div>
+      </div>
+
+      <div class="device-card-float card-float-2">
+        <div class="float-icon" style="background:#F0FDF4;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="#15803D"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        今日目标完成！
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FEATURES STRIP ════════════ -->
+<section class="features-strip" id="features" aria-labelledby="features-heading">
+  <h2 class="sr-only" id="features-heading">平台核心功能</h2>
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon-wrap" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
+        </div>
+        <div class="feature-name">游戏化学习</div>
+        <div class="feature-desc">关卡、徽章、排行榜，让学习像打游戏一样上瘾</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-wrap" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        </div>
+        <div class="feature-name">即时反馈</div>
+        <div class="feature-desc">每道题答完立即知晓对错，AI 智能讲解错误原因</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-wrap" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <div class="feature-name">个性化路径</div>
+        <div class="feature-desc">AI 分析学习薄弱点，动态调整课程难度与顺序</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-wrap" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+        </div>
+        <div class="feature-name">家长报告</div>
+        <div class="feature-desc">每周学习报告自动发送，进度一目了然，随时掌握</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ COURSES ═══════════════════ -->
+<section class="courses" id="courses" aria-labelledby="courses-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" aria-hidden="true">精品课程</div>
+      <h2 class="section-title" id="courses-title">孩子<span>最爱</span>的课程</h2>
+      <p class="section-subtitle">覆盖数学、科学、英语、艺术四大核心学科，每门课都由顶尖教育专家精心设计。</p>
+    </div>
+
+    <div class="courses-grid" role="list" aria-label="课程列表">
+
+      <!-- Card 1 -->
+      <article class="course-card" role="listitem" tabindex="0" aria-label="趣味数学探险课程">
+        <div class="course-thumb">
+          <img src="https://placehold.co/400x220/4F46E5/ffffff?text=趣味数学" alt="趣味数学探险课程封面" loading="lazy" />
+          <span class="course-tag tag-math">数学</span>
+        </div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span class="course-level">小学 3-6 年级</span>
+            <span class="course-rating" aria-label="评分 4.9 分">
+              <span class="stars" aria-hidden="true">
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </span>
+              4.9
+            </span>
+          </div>
+          <h3 class="course-title">趣味数学探险：分数与方程</h3>
+          <p class="course-desc">通过 48 个精心设计的互动关卡，让孩子在游戏中轻松掌握分数运算与初级代数。</p>
+          <div class="course-footer">
+            <div class="course-info">
+              <span class="course-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                24 小时
+              </span>
+              <span class="course-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                1.2K 学生
+              </span>
+            </div>
+            <div class="course-price"><small>¥199</small>¥99</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="course-card" role="listitem" tabindex="0" aria-label="科学实验室课程">
+        <div class="course-thumb">
+          <img src="https://placehold.co/400x220/15803D/ffffff?text=科学实验" alt="科学实验室课程封面" loading="lazy" />
+          <span class="course-tag tag-science">科学</span>
+        </div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span class="course-level">初中 7-9 年级</span>
+            <span class="course-rating" aria-label="评分 4.8 分">
+              <span class="stars" aria-hidden="true">
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" opacity=".3"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </span>
+              4.8
+            </span>
+          </div>
+          <h3 class="course-title">虚拟科学实验室：化学与物理</h3>
+          <p class="course-desc">在安全的 AR 虚拟实验室里做化学实验，点燃孩子的科学热情，成绩提升 40%。</p>
+          <div class="course-footer">
+            <div class="course-info">
+              <span class="course-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                36 小时
+              </span>
+              <span class="course-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                856 学生
+              </span>
+            </div>
+            <div class="course-price"><small>¥299</small>¥149</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="course-card" role="listitem" tabindex="0" aria-label="英语口语课程">
+        <div class="course-thumb">
+          <img src="https://placehold.co/400x220/C2410C/ffffff?text=英语口语" alt="英语口语课程封面" loading="lazy" />
+          <span class="course-tag tag-english">英语</span>
+        </div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span class="course-level">全年龄段</span>
+            <span class="course-rating" aria-label="评分 4.9 分">
+              <span class="stars" aria-hidden="true">
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </span>
+              4.9
+            </span>
+          </div>
+          <h3 class="course-title">英语口语闯关：从零到流利</h3>
+          <p class="course-desc">AI 外教实时纠发音，50 个场景对话剧本，90 天听说能力显著提升。</p>
+          <div class="course-footer">
+            <div class="course-info">
+              <span class="course-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                40 小时
+              </span>
+              <span class="course-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                3.1K 学生
+              </span>
+            </div>
+            <div class="course-price"><small>¥249</small>¥129</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SCREENSHOTS ═══════════════ -->
+<section class="screenshots" aria-labelledby="screenshots-title">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:36px;">
+      <div class="section-label" aria-hidden="true">应用截图</div>
+      <h2 class="section-title" id="screenshots-title">看看<span>学习</span>有多有趣</h2>
+    </div>
+    <div class="screenshots-wrap" role="list" aria-label="应用截图轮播">
+      <div class="screenshot-item" role="listitem">
+        <img src="https://placehold.co/220x360/4F46E5/ffffff?text=主页" alt="应用主页截图" loading="lazy" />
+        <div class="screenshot-label">个性化主页</div>
+      </div>
+      <div class="screenshot-item" role="listitem">
+        <img src="https://placehold.co/220x360/818CF8/ffffff?text=课程" alt="课程列表截图" loading="lazy" />
+        <div class="screenshot-label">课程关卡地图</div>
+      </div>
+      <div class="screenshot-item" role="listitem">
+        <img src="https://placehold.co/220x360/EA580C/ffffff?text=练习" alt="互动练习截图" loading="lazy" />
+        <div class="screenshot-label">互动练习</div>
+      </div>
+      <div class="screenshot-item" role="listitem">
+        <img src="https://placehold.co/220x360/15803D/ffffff?text=成就" alt="成就徽章截图" loading="lazy" />
+        <div class="screenshot-label">成就与徽章</div>
+      </div>
+      <div class="screenshot-item" role="listitem">
+        <img src="https://placehold.co/220x360/1D4ED8/ffffff?text=报告" alt="学习报告截图" loading="lazy" />
+        <div class="screenshot-label">学习数据报告</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ REVIEWS ═══════════════════ -->
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <div class="section-label" aria-hidden="true">学生评价</div>
+        <h2 class="section-title" id="reviews-title">家长和孩子<span>都说好</span></h2>
+      </div>
+      <div class="reviews-aggregate" aria-label="综合评分 4.9 分，基于 12,400 条评价">
+        <div class="agg-score" aria-hidden="true">4.9</div>
+        <div class="agg-info">
+          <div class="agg-stars" aria-hidden="true">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <div class="agg-count">12,400+ 条评价</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-top">
+          <img class="review-avatar" src="https://placehold.co/48x48/4F46E5/ffffff?text=李" alt="李妈妈头像" loading="lazy" />
+          <div>
+            <div class="reviewer-name">李妈妈</div>
+            <div class="reviewer-meta">小学四年级家长 · 使用 8 个月</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="五星好评" aria-hidden="true">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <div class="review-quote-mark" aria-hidden="true">"</div>
+        <p class="review-text">以前每天催孩子学习是我最头疼的事。用了 EduPlay 两个月，孩子现在每天自己抢着打开 App 做题，数学月考直接从 72 分跳到 95 分，我都不敢相信。</p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <img class="review-avatar" src="https://placehold.co/48x48/EA580C/ffffff?text=王" alt="王同学头像" loading="lazy" />
+          <div>
+            <div class="reviewer-name">王同学（本人）</div>
+            <div class="reviewer-meta">初中八年级 · 使用 5 个月</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="五星好评" aria-hidden="true">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <div class="review-quote-mark" aria-hidden="true">"</div>
+        <p class="review-text">这个 App 真的太好玩了！做题就像闯关一样，解锁新关卡超有成就感。科学实验那个模块我一口气学了三小时都不想停，化学期末考了全班第一！</p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <img class="review-avatar" src="https://placehold.co/48x48/818CF8/ffffff?text=陈" alt="陈老师头像" loading="lazy" />
+          <div>
+            <div class="reviewer-name">陈老师</div>
+            <div class="reviewer-meta">小学数学教师 · 班级使用 1 年</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="五星好评" aria-hidden="true">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <div class="review-quote-mark" aria-hidden="true">"</div>
+        <p class="review-text">推荐全班使用后，作业完成率从 60% 提升到 94%，课堂参与度明显提高。数据报告功能让我能精准了解每个学生的薄弱点，教学效率大幅提升。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ DOWNLOAD CTA ══════════════ -->
+<section class="download-cta" id="download" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-icon-row" aria-hidden="true">
+        <div class="cta-icon-chip" style="background:#EFF6FF;border-color:#BFDBFE;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#1D4ED8"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+        </div>
+        <div class="cta-icon-chip" style="background:#FFF7ED;border-color:#FED7AA;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#C2410C"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
+        </div>
+        <div class="cta-icon-chip" style="background:#F0FDF4;border-color:#BBF7D0;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#15803D"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        </div>
+      </div>
+
+      <h2 class="cta-title" id="cta-title">
+        今天就开始<br><span>免费学习之旅</span>
+      </h2>
+      <p class="cta-desc">免费下载，7 天无限畅学，无需信用卡。超过 50,000 名学生已经开始他们的学习冒险。</p>
+
+      <div class="store-buttons">
+        <a href="#" class="store-btn" aria-label="在 App Store 下载">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <div class="store-btn-text">
+            <small>下载于</small>
+            <strong>App Store</strong>
+          </div>
+        </a>
+        <a href="#" class="store-btn" aria-label="在 Google Play 下载">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M3.18 23.76a2 2 0 001.96-.21l11.2-6.37-2.92-2.92-10.24 9.5zM.64 1.15A2 2 0 000 2.56v18.88a2 2 0 00.64 1.41l.08.07L11.5 12 .72 1.07l-.08.08zm20.72 9.3l-2.93-1.67-3.23 3.22 3.23 3.23 2.94-1.67a2 2 0 000-3.11zM5.14.45L16.34 6.82l-2.92 2.92L3.18.24A2 2 0 005.14.45z"/></svg>
+          <div class="store-btn-text">
+            <small>下载于</small>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+      </div>
+
+      <div class="cta-divider"><span>或者</span></div>
+
+      <div class="cta-web-btn-wrap">
+        <a href="#" class="btn btn-accent">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+          网页版免费开始
+        </a>
+      </div>
+
+      <div class="cta-trust" role="list" aria-label="信任背书">
+        <div class="trust-item" role="listitem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          数据安全加密
+        </div>
+        <div class="trust-item" role="listitem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+          7 天免费试用
+        </div>
+        <div class="trust-item" role="listitem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          随时取消订阅
+        </div>
+        <div class="trust-item" role="listitem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+          4.9 星综合评分
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo" aria-label="EduPlay">
+          <div style="width:32px;height:32px;background:var(--color-secondary);border-radius:10px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.2);" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="#fff"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+          </div>
+          EduPlay
+        </div>
+        <p class="footer-brand-desc">让每个孩子爱上学习——通过游戏化课程、AI 个性化辅导，帮助孩子释放真正的潜力。</p>
+      </div>
+      <div class="footer-col">
+        <h4>课程</h4>
+        <ul>
+          <li><a href="#">数学课程</a></li>
+          <li><a href="#">科学课程</a></li>
+          <li><a href="#">英语课程</a></li>
+          <li><a href="#">艺术课程</a></li>
+          <li><a href="#">全部课程</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>公司</h4>
+        <ul>
+          <li><a href="#">关于我们</a></li>
+          <li><a href="#">加入我们</a></li>
+          <li><a href="#">新闻动态</a></li>
+          <li><a href="#">合作伙伴</a></li>
+          <li><a href="#">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="#">帮助中心</a></li>
+          <li><a href="#">家长指南</a></li>
+          <li><a href="#">隐私政策</a></li>
+          <li><a href="#">服务条款</a></li>
+          <li><a href="#">安全说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EduPlay. 保留所有权利。</span>
+      <span style="color:rgba(255,255,255,.45);font-size:.8rem;">用爱与技术，让学习更美好。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Hamburger toggle (minimal, accessible)
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+const navOutline = document.querySelector('.nav-cta .btn-outline');
+let menuOpen = false;
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  hamburger.setAttribute('aria-expanded', menuOpen);
+  if (menuOpen) {
+    navLinks.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(238,242,255,.97);backdrop-filter:blur(16px);border-bottom:3px solid var(--color-border);padding:16px 24px;gap:4px;z-index:99;';
+  } else {
+    navLinks.style.cssText = '';
+  }
+});
+// Close on nav link click
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  menuOpen = false;
+  hamburger.setAttribute('aria-expanded', 'false');
+  navLinks.style.cssText = '';
+}));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.course-card, .feature-item, .review-card, .screenshot-item, .stat-item');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  revealEls.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 400ms ease, transform 400ms ease'; });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+}
+</script>
+
+</body>
+</html>

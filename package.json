@@ -1,0 +1,15 @@
+{
+  "name": "chat-html-showdown",
+  "version": "1.0.0",
+  "description": "**同一份设计系统 prompt，10 个 AI chat 模型，各自生成一个落地页。** 纯 HTML + CSS，无框架，看谁真正能直接用。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^25.1.0"
+  }
+}

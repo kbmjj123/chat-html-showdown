@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlay - Fun Learning App</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --color-primary: #4F46E5;
+            --color-on-primary: #FFFFFF;
+            --color-secondary: #818CF8;
+            --color-accent: #EA580C;
+            --color-background: #EEF2FF;
+            --color-foreground: #1E1B4B;
+            --color-muted: #EBEEF8;
+            --color-border: #C7D2FE;
+            --color-destructive: #DC2626;
+            --color-ring: #4F46E5;
+
+            /* Spacing & Layout */
+            --container-padding: 2rem;
+            --max-width: 1200px;
+        }
+
+        /* --- Global Reset & Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--color-foreground);
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.125rem;
+            color: #3730A3; /* Darker muted text for readability */
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Accessibility --- */
+        *:focus-visible {
+            outline: 4px dashed var(--color-accent);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        /* --- Layout Utility --- */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- Design System: Claymorphism --- */
+        /* Base Card Clay Effect */
+        .clay-card {
+            background: #FFFFFF;
+            border: 4px solid var(--color-border);
+            border-radius: 24px;
+            box-shadow: 
+                12px 12px 24px rgba(199, 210, 254, 0.6), /* Outer shadow */
+                -8px -8px 20px rgba(255, 255, 255, 0.8), /* Outer highlight */
+                inset 6px 6px 12px rgba(255, 255, 255, 1), /* Inner highlight */
+                inset -6px -6px 15px rgba(199, 210, 254, 0.4); /* Inner shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .clay-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                15px 15px 30px rgba(199, 210, 254, 0.7),
+                -10px -10px 25px rgba(255, 255, 255, 0.9),
+                inset 6px 6px 12px rgba(255, 255, 255, 1),
+                inset -6px -6px 15px rgba(199, 210, 254, 0.4);
+        }
+
+        /* Primary Button Clay Effect */
+        .clay-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: var(--color-primary);
+            color: var(--color-on-primary);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border: 3px solid #3730A3; /* Darker border for chunky feel */
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 
+                6px 6px 16px rgba(79, 70, 229, 0.3),
+                inset 3px 3px 8px rgba(255, 255, 255, 0.3),
+                inset -3px -3px 8px rgba(49, 46, 129, 0.5);
+            transition: all 0.2s ease-out;
+        }
+
+        .clay-btn:hover {
+            background: #4338CA;
+        }
+
+        /* Soft Press Effect */
+        .clay-btn:active {
+            transform: scale(0.95);
+            box-shadow: 
+                2px 2px 8px rgba(79, 70, 229, 0.3),
+                inset 4px 4px 10px rgba(49, 46, 129, 0.6),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Accent Button Clay Effect */
+        .clay-btn-accent {
+            background: var(--color-accent);
+            border-color: #C2410C;
+            box-shadow: 
+                6px 6px 16px rgba(234, 88, 12, 0.3),
+                inset 3px 3px 8px rgba(255, 255, 255, 0.3),
+                inset -3px -3px 8px rgba(154, 52, 18, 0.5);
+        }
+
+        .clay-btn-accent:hover {
+            background: #C2410C;
+        }
+
+        /* Badge/Tag Clay Effect */
+        .clay-badge {
+            background: #FEF3C7;
+            color: #D97706;
+            border: 2px solid #FDE68A;
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            display: inline-block;
+            box-shadow: 
+                4px 4px 8px rgba(251, 191, 36, 0.2),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.8),
+                inset -2px -2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        /* --- Components --- */
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem var(--container-padding);
+            background: rgba(238, 242, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--color-foreground);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            text-shadow: 2px 2px 0px #FFF, 4px 4px 0px var(--color-border);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .store-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .rating-block {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--color-foreground);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .stars svg {
+            width: 24px;
+            height: 24px;
+            fill: #F59E0B;
+            stroke: #D97706;
+            stroke-width: 1.5;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone-mockup {
+            width: 320px;
+            border-radius: 40px;
+            border: 12px solid var(--color-foreground);
+            background: #000;
+            overflow: hidden;
+            box-shadow: 
+                20px 20px 40px rgba(79, 70, 229, 0.2),
+                inset 4px 4px 8px rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-mockup img {
+            width: 100%;
+            height: auto;
+            border-radius: 28px;
+        }
+
+        .blob {
+            position: absolute;
+            background: var(--color-secondary);
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            z-index: 1;
+            filter: blur(60px);
+            opacity: 0.3;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Course / Screenshots Carousel */
+        .courses-section {
+            background: #FFFFFF;
+            border-top: 4px solid var(--color-border);
+            border-bottom: 4px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem var(--container-padding);
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .course-card {
+            flex: 0 0 320px;
+            scroll-snap-align: center;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .course-card img {
+            border-radius: 16px;
+            border: 3px solid var(--color-border);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card h3 {
+            font-size: 1.5rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: var(--color-primary);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            border: 3px solid #3730A3;
+            box-shadow: 
+                6px 6px 12px rgba(79, 70, 229, 0.2),
+                inset 3px 3px 8px rgba(255, 255, 255, 0.4);
+        }
+
+        .icon-box svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .review-card {
+            padding: 2rem;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--color-primary);
+        }
+
+        .reviewer-info h4 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .review-text {
+            font-size: 1.125rem;
+            font-style: italic;
+            color: var(--color-foreground);
+        }
+
+        /* Bottom CTA Section */
+        .cta-section {
+            padding: 6rem 0;
+        }
+
+        .cta-box {
+            background: var(--color-primary);
+            border-radius: 40px;
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 4px solid var(--color-foreground);
+            box-shadow: 
+                16px 16px 0px var(--color-border),
+                inset 6px 6px 12px rgba(255, 255, 255, 0.2);
+            color: var(--color-on-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box h2 {
+            color: var(--color-on-primary);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: var(--color-muted);
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .cta-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .qr-code-box {
+            background: white;
+            padding: 1rem;
+            border-radius: 20px;
+            border: 3px solid var(--color-foreground);
+            transform: rotate(-3deg);
+        }
+
+        .qr-code-box img {
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-foreground);
+            color: var(--color-muted);
+            padding: 3rem var(--container-padding);
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--color-secondary);
+        }
+
+        /* --- Media Queries --- */
+        @media (max-width: 1024px) {
+            .hero {
+                gap: 2rem;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simplified mobile nav for demo */
+            }
+            
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 2rem;
+            }
+
+            .hero-content p {
+                max-width: 100%;
+            }
+
+            .store-buttons {
+                justify-content: center;
+            }
+
+            .rating-block {
+                justify-content: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-grid {
+                flex-direction: column-reverse;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .clay-btn {
+                width: 100%;
+            }
+            .phone-mockup {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent);">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                EduPlay
+            </a>
+            <div class="nav-links">
+                <a href="#courses">Courses</a>
+                <a href="#features">Features</a>
+                <a href="#reviews">Parents</a>
+            </div>
+            <button class="clay-btn clay-btn-accent" style="padding: 0.75rem 1.5rem;">
+                Get the App
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="section container hero">
+        <div class="hero-content">
+            <div class="clay-badge" style="margin-bottom: 1rem;">🏆 #1 Educational App for Kids</div>
+            <h1>Learn & Play Every Day!</h1>
+            <p>The most playful way to master math, reading, and science. Designed specifically for curious minds aged 4-10.</p>
+            
+            <div class="store-buttons">
+                <button class="clay-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"></path>
+                        <path d="M10 2c1 .5 2 2 2 3.42V5.5c-1 0-2.5-.5-3-1.5A3.4 3.4 0 0 1 10 2Z"></path>
+                    </svg>
+                    App Store
+                </button>
+                <button class="clay-btn clay-btn-accent">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Google Play
+                </button>
+            </div>
+
+            <div class="rating-block">
+                <div class="stars">
+                    <!-- SVG Stars -->
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span>4.8/5 from 10k+ parents</span>
+            </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <div class="blob"></div>
+            <div class="phone-mockup">
+                <img src="https://placehold.co/300x650/4F46E5/FFF?text=App+Home+Screen" alt="EduPlay App Interface showing colorful learning modules">
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses / App Screenshots Carousel Section -->
+    <section id="courses" class="courses-section section">
+        <div class="container text-center">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Explore Our Worlds</h2>
+            <p style="margin-bottom: 3rem;">Swipe through actual in-app games and lessons!</p>
+        </div>
+        
+        <div class="carousel-container">
+            <!-- Spacer for padding -->
+            <div style="flex: 0 0 1px;"></div>
+
+            <div class="course-card clay-card">
+                <img src="https://placehold.co/260x400/818CF8/FFF?text=Math+Galaxy" alt="Math Galaxy Game Screen">
+                <h3>Math Galaxy 🚀</h3>
+                <p>Learn addition, subtraction, and fractions by rescuing friendly aliens.</p>
+            </div>
+
+            <div class="course-card clay-card">
+                <img src="https://placehold.co/260x400/EA580C/FFF?text=Reading+Jungle" alt="Reading Jungle Game Screen">
+                <h3>Reading Jungle 🦁</h3>
+                <p>Master phonics and sight words through interactive storytelling.</p>
+            </div>
+
+            <div class="course-card clay-card">
+                <img src="https://placehold.co/260x400/10B981/FFF?text=Science+Lab" alt="Science Lab Game Screen">
+                <h3>Science Lab 🧪</h3>
+                <p>Conduct safe, virtual experiments and learn about physics and biology.</p>
+            </div>
+
+            <div class="course-card clay-card">
+                <img src="https://placehold.co/260x400/F59E0B/FFF?text=Art+Studio" alt="Art Studio Game Screen">
+                <h3>Art Studio 🎨</h3>
+                <p>Unleash creativity with coloring tools and basic animation basics.</p>
+            </div>
+
+            <div class="course-card clay-card">
+                <img src="https://placehold.co/260x400/EC4899/FFF?text=Logic+Puzzles" alt="Logic Puzzles Screen">
+                <h3>Logic Puzzles 🧩</h3>
+                <p>Build critical thinking with fun block-coding challenges.</p>
+            </div>
+
+            <!-- Spacer for padding -->
+            <div style="flex: 0 0 1px;"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section container">
+        <div class="text-center">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Why Kids & Parents Love Us</h2>
+            <p>Designed by educators, loved by children.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item clay-card">
+                <div class="icon-box">
+                    <!-- Puzzle Icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19.439 7.85c-.049.322-.059.648-.029.975.112 1.234 1.213 2.15 2.451 2.062a2 2 0 0 1 2.139 1.99v4.246a2 2 0 0 1-2.14 1.99c-1.238-.088-2.34.828-2.451 2.063-.03.327-.02.653.029.974A2 2 0 0 1 17.45 24h-4.246a2 2 0 0 1-1.99-2.14c.088-1.238-.828-2.34-2.063-2.451a4.34 4.34 0 0 0-.974-.029A2 2 0 0 1 6.04 17.24v-4.246a2 2 0 0 1 2.14-1.99c1.238.088 2.34-.828 2.451-2.063.03-.327.02-.653-.029-.974A2 2 0 0 1 8.55 6h4.246a2 2 0 0 1 1.99 2.14c-.088 1.238.828 2.34 2.063 2.451.327.03.653.02.974-.029A2 2 0 0 1 19.86 12.7Z"></path>
+                    </svg>
+                </div>
+                <h3>Adaptive Learning</h3>
+                <p>The app adjusts to your child's pace, ensuring they are always challenged but never frustrated.</p>
+            </div>
+
+            <div class="feature-item clay-card">
+                <div class="icon-box" style="background: var(--color-accent); border-color: #C2410C;">
+                    <!-- Rocket Icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                    </svg>
+                </div>
+                <h3>Reward System</h3>
+                <p>Earn badges, unlock new characters, and celebrate milestones to keep motivation sky-high.</p>
+            </div>
+
+            <div class="feature-item clay-card">
+                <div class="icon-box" style="background: #10B981; border-color: #047857;">
+                    <!-- Shield Icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h3>100% Safe & Ad-Free</h3>
+                <p>A secure environment with absolutely no ads or hidden in-app purchases. Pure learning.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section container">
+        <div class="text-center">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Parent Approved 💖</h2>
+            <p>Join thousands of families already learning with EduPlay.</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card clay-card">
+                <div class="review-header">
+                    <img src="https://placehold.co/100x100/C7D2FE/4F46E5?text=S" alt="Sarah T. Avatar" class="avatar">
+                    <div class="reviewer-info">
+                        <h4>Sarah T.</h4>
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"My 6-year-old completely stopped fighting me on math practice. The alien game is his absolute favorite. Worth every penny!"</p>
+            </div>
+
+            <div class="review-card clay-card">
+                <div class="review-header">
+                    <img src="https://placehold.co/100x100/FDE68A/D97706?text=M" alt="Mark D. Avatar" class="avatar">
+                    <div class="reviewer-info">
+                        <h4>Mark D.</h4>
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"The interface is so chunky and easy for little fingers to use. No confusing menus. Just straight into the fun learning."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA Section -->
+    <section class="section container cta-section">
+        <div class="cta-box">
+            <h2>Ready to Start Learning?</h2>
+            <p style="color: var(--color-background)">Download now and get your first 7 days completely free.</p>
+            
+            <div class="cta-grid">
+                <div class="store-buttons" style="margin-bottom: 0;">
+                    <button class="clay-card clay-btn" style="background: white; color: var(--color-foreground);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"></path>
+                            <path d="M10 2c1 .5 2 2 2 3.42V5.5c-1 0-2.5-.5-3-1.5A3.4 3.4 0 0 1 10 2Z"></path>
+                        </svg>
+                        App Store
+                    </button>
+                    <button class="clay-card clay-btn" style="background: white; color: var(--color-foreground);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Google Play
+                    </button>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                    <div class="qr-code-box">
+                        <img src="https://placehold.co/120x120/1E1B4B/FFF?text=Scan+Me" alt="QR Code to download app">
+                    </div>
+                    <span style="font-weight: 600; font-size: 0.875rem;">Scan to download</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 1.5rem; color: white;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent);">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                EduPlay
+            </div>
+            <p style="color: #9CA3AF; margin-bottom: 1rem; font-size: 1rem;">Making education the best part of playtime.</p>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+            <p style="color: #6B7280; font-size: 0.875rem;">© 2026 EduPlay Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

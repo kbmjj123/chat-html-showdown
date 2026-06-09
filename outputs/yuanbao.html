@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFun - 趣味学习平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS 变量 - 基于设计系统 */
+        :root {
+            --color-primary: #4F46E5;
+            --color-on-primary: #FFFFFF;
+            --color-secondary: #818CF8;
+            --color-accent: #EA580C;
+            --color-background: #EEF2FF;
+            --color-foreground: #1E1B4B;
+            --color-muted: #EBEEF8;
+            --color-border: #C7D2FE;
+            --color-destructive: #DC2626;
+            --color-ring: #4F46E5;
+            
+            --radius-large: 24px;
+            --radius-medium: 20px;
+            --radius-small: 16px;
+            --border-thickness: 4px;
+            
+            --shadow-outer: 8px 8px 16px rgba(79, 70, 229, 0.1);
+            --shadow-inner: inset 2px 2px 4px rgba(255, 255, 255, 0.7);
+            --shadow-pressed: 4px 4px 8px rgba(79, 70, 229, 0.1), inset 2px 2px 4px rgba(0, 0, 0, 0.05);
+            
+            --transition-smooth: all 200ms ease-out;
+        }
+        
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--color-foreground);
+            background-color: var(--color-background);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button, .btn {
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        
+        button:focus-visible, a:focus-visible {
+            outline: 3px solid var(--color-ring);
+            outline-offset: 3px;
+        }
+        
+        /* Claymorphism 基础组件样式 */
+        .clay-card {
+            background: var(--color-background);
+            border-radius: var(--radius-large);
+            border: var(--border-thickness) solid var(--color-border);
+            box-shadow: var(--shadow-outer), var(--shadow-inner);
+            transition: var(--transition-smooth);
+        }
+        
+        .clay-card:hover {
+            box-shadow: var(--shadow-pressed);
+            transform: translateY(-2px);
+        }
+        
+        .clay-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: var(--radius-medium);
+            border: var(--border-thickness) solid var(--color-border);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-outer), var(--shadow-inner);
+        }
+        
+        .clay-button:hover {
+            box-shadow: var(--shadow-pressed);
+            transform: translateY(-2px);
+        }
+        
+        .clay-button-primary {
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+        }
+        
+        .clay-button-accent {
+            background-color: var(--color-accent);
+            color: var(--color-on-primary);
+        }
+        
+        .clay-button-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-on-primary);
+        }
+        
+        /* 布局样式 */
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(238, 242, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-accent);
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: var(--radius-small);
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-link:hover {
+            background-color: var(--color-muted);
+        }
+        
+        .download-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-medium);
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Hero区域 */
+        .hero {
+            padding: 80px 0 120px;
+        }
+        
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--color-foreground);
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 32px;
+            color: var(--color-secondary);
+            max-width: 90%;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .hero-rating {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .star {
+            color: #FFD700;
+            font-size: 1.5rem;
+        }
+        
+        .rating-text {
+            font-weight: 600;
+            color: var(--color-foreground);
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .device-mockup {
+            background-color: white;
+            border-radius: 40px;
+            padding: 20px;
+            border: var(--border-thickness) solid var(--color-border);
+            box-shadow: var(--shadow-outer), var(--shadow-inner);
+            max-width: 340px;
+            margin: 0 auto;
+        }
+        
+        .device-screen {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 3px solid #333;
+        }
+        
+        .device-screen img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .qr-code {
+            position: absolute;
+            bottom: -40px;
+            right: 0;
+            width: 140px;
+            height: 140px;
+            padding: 12px;
+            background-color: white;
+            border-radius: var(--radius-medium);
+            box-shadow: var(--shadow-outer);
+            border: var(--border-thickness) solid var(--color-border);
+        }
+        
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 课程卡片区域 */
+        .courses {
+            padding: 100px 0;
+            background-color: var(--color-muted);
+            border-radius: 40px 40px 0 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: var(--color-foreground);
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+        
+        .course-card {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .course-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--radius-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.8rem;
+        }
+        
+        .course-icon.math {
+            background-color: rgba(79, 70, 229, 0.1);
+            color: var(--color-primary);
+        }
+        
+        .course-icon.science {
+            background-color: rgba(234, 88, 12, 0.1);
+            color: var(--color-accent);
+        }
+        
+        .course-icon.language {
+            background-color: rgba(129, 140, 248, 0.1);
+            color: var(--color-secondary);
+        }
+        
+        .course-icon.creative {
+            background-color: rgba(235, 238, 248, 0.5);
+            color: var(--color-foreground);
+        }
+        
+        .course-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        
+        .course-card p {
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        
+        .course-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+        
+        .course-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-check {
+            color: #10B981;
+            font-size: 1.2rem;
+        }
+        
+        /* 学生评价区域 */
+        .testimonials {
+            padding: 100px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        
+        .testimonial-card {
+            padding: 32px;
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--color-border);
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+        
+        .testimonial-info p {
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-stars {
+            display: flex;
+            gap: 2px;
+            margin: 12px 0;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.7;
+        }
+        
+        /* 底部CTA */
+        .cta-section {
+            padding: 100px 0;
+            background-color: var(--color-primary);
+            border-radius: 40px 40px 0 0;
+            text-align: center;
+            color: var(--color-on-primary);
+        }
+        
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 32px;
+            background-color: var(--color-on-primary);
+            color: var(--color-foreground);
+            border-radius: var(--radius-medium);
+            font-weight: 600;
+            min-width: 220px;
+            justify-content: center;
+        }
+        
+        .store-icon {
+            font-size: 1.8rem;
+        }
+        
+        .store-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        
+        .store-info p {
+            font-size: 0.9rem;
+            margin: 0;
+            opacity: 0.7;
+        }
+        
+        /* 页脚 */
+        .footer {
+            padding: 60px 0 40px;
+            background-color: var(--color-foreground);
+            color: var(--color-on-primary);
+            border-radius: 40px 40px 0 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--color-on-primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition-smooth);
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--color-accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .hero-container {
+                gap: 40px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content p {
+                max-width: 100%;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .qr-code {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin: 40px auto 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .clay-button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .container {
+                padding: 0 16px;
+            }
+        }
+        
+        /* 减少动画偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+            
+            html {
+                scroll-behavior: auto;
+            }
+        }
+        
+        /* 可访问性增强 */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">EF</div>
+                <span>EduFun</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#courses" class="nav-link">课程</a>
+                <a href="#testimonials" class="nav-link">评价</a>
+                <a href="#features" class="nav-link">特色</a>
+                <a href="#" class="download-badge">
+                    <span>立即下载</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero区域 -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>让学习变得有趣！</h1>
+                <p>专为儿童设计的互动学习平台，通过游戏化方式掌握数学、科学、语言等核心技能。超过50万家庭的选择！</p>
+                
+                <div class="hero-buttons">
+                    <a href="#download" class="clay-button clay-button-primary">免费试用</a>
+                    <a href="#courses" class="clay-button clay-button-secondary">探索课程</a>
+                </div>
+                
+                <div class="hero-rating">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <div class="rating-text">4.8星 · 10,000+ 评价</div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="device-mockup clay-card">
+                    <div class="device-screen">
+                        <img src="https://placehold.co/300x600/4F46E5/FFFFFF/png?text=EduFun+App+界面" alt="EduFun应用截图">
+                    </div>
+                </div>
+                
+                <div class="qr-code clay-card">
+                    <img src="https://placehold.co/100x100/1E1B4B/FFFFFF/png?text=扫码下载" alt="扫码下载应用">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程卡片区域 -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title">探索趣味课程</h2>
+            
+            <div class="courses-grid">
+                <!-- 课程卡片1 -->
+                <div class="course-card clay-card">
+                    <div class="course-icon math">🧮</div>
+                    <h3>数学冒险岛</h3>
+                    <p>通过互动游戏和挑战学习数学基础，包括加减法、几何形状和逻辑推理。</p>
+                    
+                    <ul class="course-features">
+                        <li><span class="feature-check">✓</span> 适合5-8岁儿童</li>
+                        <li><span class="feature-check">✓</span> 200+互动练习</li>
+                        <li><span class="feature-check">✓</span> 进度跟踪报告</li>
+                    </ul>
+                    
+                    <a href="#" class="clay-button clay-button-primary" style="margin-top: auto;">立即体验</a>
+                </div>
+                
+                <!-- 课程卡片2 -->
+                <div class="course-card clay-card">
+                    <div class="course-icon science">🔬</div>
+                    <h3>小小科学家</h3>
+                    <p>探索自然界的奥秘，通过虚拟实验了解物理、化学和生物的基本原理。</p>
+                    
+                    <ul class="course-features">
+                        <li><span class="feature-check">✓</span> 虚拟实验室</li>
+                        <li><span class="feature-check">✓</span> 安全家庭实验</li>
+                        <li><span class="feature-check">✓</span> 动画科学故事</li>
+                    </ul>
+                    
+                    <a href="#" class="clay-button clay-button-accent" style="margin-top: auto;">立即体验</a>
+                </div>
+                
+                <!-- 课程卡片3 -->
+                <div class="course-card clay-card">
+                    <div class="course-icon language">🌍</div>
+                    <h3>语言探索家</h3>
+                    <p>通过互动故事和游戏学习英语、西班牙语和中文的基础词汇与发音。</p>
+                    
+                    <ul class="course-features">
+                        <li><span class="feature-check">✓</span> 3种语言可选</li>
+                        <li><span class="feature-check">✓</span> 发音纠正功能</li>
+                        <li><span class="feature-check">✓</span> 文化小知识</li>
+                    </ul>
+                    
+                    <a href="#" class="clay-button clay-button-secondary" style="margin-top: auto;">立即体验</a>
+                </div>
+                
+                <!-- 课程卡片4 -->
+                <div class="course-card clay-card">
+                    <div class="course-icon creative">🎨</div>
+                    <h3>创意工作室</h3>
+                    <p>激发孩子的创造力，通过数字绘画、音乐创作和故事编写发展艺术才能。</p>
+                    
+                    <ul class="course-features">
+                        <li><span class="feature-check">✓</span> 数字画布工具</li>
+                        <li><span class="feature-check">✓</span> 简单音乐制作</li>
+                        <li><span class="feature-check">✓</span> 创意挑战任务</li>
+                    </ul>
+                    
+                    <a href="#" class="clay-button clay-button-primary" style="margin-top: auto;">立即体验</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学生评价区域 -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">家长与学生怎么说</h2>
+            
+            <div class="testimonials-grid">
+                <!-- 评价1 -->
+                <div class="testimonial-card clay-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <img src="https://placehold.co/60x60/818CF8/FFFFFF/png?text=王" alt="王女士头像">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>王女士</h4>
+                            <p>7岁孩子家长</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    
+                    <p class="testimonial-text">"我的孩子以前讨厌数学，但现在每天主动要求玩EduFun的数学游戏。他的计算能力在两个月内提高了明显！"</p>
+                </div>
+                
+                <!-- 评价2 -->
+                <div class="testimonial-card clay-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <img src="https://placehold.co/60x60/EA580C/FFFFFF/png?text=张" alt="张先生头像">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>张先生</h4>
+                            <p>9岁孩子家长</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    
+                    <p class="testimonial-text">"科学课程设计得太棒了！虚拟实验室让孩子安全地进行各种实验，他现在对科学充满好奇，经常问我们各种自然现象的原理。"</p>
+                </div>
+                
+                <!-- 评价3 -->
+                <div class="testimonial-card clay-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <img src="https://placehold.co/60x60/4F46E5/FFFFFF/png?text=李" alt="李女士头像">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>李女士</h4>
+                            <p>6岁孩子家长</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">☆</span>
+                    </div>
+                    
+                    <p class="testimonial-text">"创意工作室是我女儿的最爱！她每天都会创作新作品，还主动给我们讲她编的故事。这个应用真正激发了她的创造力。"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部CTA -->
+    <section id="download" class="cta-section">
+        <div class="container">
+            <h2>立即开启趣味学习之旅</h2>
+            <p>加入全球超过50万家庭的行列，让您的孩子在游戏中学习，在探索中成长。免费试用7天，无需信用卡。</p>
+            
+            <div class="cta-buttons">
+                <a href="#" class="cta-button clay-card">
+                    <div class="store-icon">📱</div>
+                    <div class="store-info">
+                        <h4>App Store下载</h4>
+                        <p>适用于 iOS 设备</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="cta-button clay-card">
+                    <div class="store-icon">🤖</div>
+                    <div class="store-info">
+                        <h4>Google Play下载</h4>
+                        <p>适用于 Android 设备</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="cta-button clay-card">
+                    <div class="store-icon">💻</div>
+                    <div class="store-info">
+                        <h4>网页版体验</h4>
+                        <p>直接在浏览器中使用</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color: white; margin-bottom: 20px;">
+                        <div class="logo-icon">EF</div>
+                        <span>EduFun</span>
+                    </div>
+                    <p style="opacity: 0.8; max-width: 300px;">让每个孩子爱上学习，通过游戏化教育培养终身学习者。</p>
+                </div>
+                
+                <div>
+                    <h4>产品</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">课程目录</a></li>
+                        <li><a href="#">家长控制</a></li>
+                        <li><a href="#">进度报告</a></li>
+                        <li><a href="#">价格方案</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>公司</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">关于我们</a></li>
+                        <li><a href="#">教育理念</a></li>
+                        <li><a href="#">加入我们</a></li>
+                        <li><a href="#">博客</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>支持</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">帮助中心</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 EduFun 趣味学习平台. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
