@@ -1,0 +1,284 @@
+
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { padding: 1rem 0 2rem; font-family: var(--font-sans); }
+.section-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 10px; }
+
+.compliance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 2rem; }
+.model-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; padding: 14px 16px; }
+.model-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.model-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.model-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 1px; }
+.score-badge { font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+.score-a { background: #EEEDFE; color: #534AB7; }
+.score-b { background: #E1F5EE; color: #0F6E56; }
+.score-c { background: #FAEEDA; color: #854F0B; }
+.score-d { background: #FAECE7; color: #993C1D; }
+.score-f { background: #FCEBEB; color: #A32D2D; }
+
+.checks { display: flex; flex-direction: column; gap: 5px; }
+.check-row { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.4; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.dot-pass { background: #1D9E75; }
+.dot-partial { background: #BA7517; }
+.dot-fail { background: #E24B4A; }
+.check-text { color: var(--color-text-secondary); }
+.check-text strong { color: var(--color-text-primary); font-weight: 500; }
+
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+
+.insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+.insight-card { background: var(--color-background-secondary); border-radius: 10px; padding: 12px 14px; }
+.insight-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 2px; }
+.insight-label { font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 1rem; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-text-secondary); }
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">基于原始 prompt 的10个AI模型合规性逐项分析</h2>
+
+<div class="insight-grid">
+  <div class="insight-card">
+    <div class="insight-num">7</div>
+    <div class="insight-label">prompt 核心要求项</div>
+  </div>
+  <div class="insight-card">
+    <div class="insight-num">1/10</div>
+    <div class="insight-label">完全跑偏（Zhipu）</div>
+  </div>
+  <div class="insight-card">
+    <div class="insight-num">0/10</div>
+    <div class="insight-label">完整通过所有项</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="dot dot-pass"></span>执行到位</div>
+  <div class="legend-item"><span class="dot dot-partial"></span>部分执行</div>
+  <div class="legend-item"><span class="dot dot-fail"></span>未执行 / 偏差</div>
+</div>
+
+<p class="section-label">模型逐项诊断</p>
+<div class="compliance-grid">
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">ChatGPT · LearnJoy</div><div class="model-sub">图8</div></div>
+      <span class="score-badge score-a">A · 51分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>5段结构</strong> Hero+截图+功能+评价+下载 全部到位</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>颜色系统</strong> Indigo主色+橙色CTA 配比正确</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>设备 mockup</strong> 真实手机边框，有状态栏</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>评分展示</strong> 金色星级 + 用户头像 + 平台标志</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>Claymorphism</strong> 圆角卡片有，但双阴影厚边框不足</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>QR码</strong> 有占位但未渲染真实二维码</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>字体验证</strong> 截图无法确认 Fredoka/Nunito 是否真实加载</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Claude · EduFun</div><div class="model-sub">图9</div></div>
+      <span class="score-badge score-b">B · 47分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>5段结构</strong> 所有区块清晰，有深色 footer</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>课程卡片</strong> 4栏布局配 icon，分类明确</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>CTA区域</strong> App Store + Google Play + 网页版 三选项</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>颜色系统</strong> 主色到位，橙色 accent 使用偏少</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>Claymorphism</strong> 卡片圆角有，软 3D 质感缺失</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>设备 mockup</strong> 有设备框但屏幕内容为纯色块</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>截图轮播</strong> prompt 要求 Screenshots carousel 未实现</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Gemini · 趣学堂</div><div class="model-sub">图7</div></div>
+      <span class="score-badge score-b">B · 47分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>颜色系统</strong> Indigo+橙色使用最准确，对比最强</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>课程卡片</strong> Code/Art/English 色块冲击力最强</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>CTA按钮</strong> 橙色"免费开始"最符合 Accent 定义</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>5段结构</strong> 缺少独立的截图轮播区块</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>设备 mockup</strong> 有但样式较简陋，屏幕内容空白</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>Claymorphism</strong> 风格执行不稳定，部分区块回退扁平</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>QR码</strong> 完全缺失</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Doubao · EduPlay CN</div><div class="model-sub">图2</div></div>
+      <span class="score-badge score-b">B · 43分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>信任背书</strong> 50K+/200+/4.9 数据条是5个模型中最完整的</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>导航栏</strong> 固定导航 + 免费开始 CTA 按钮设计合理</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>截图区</strong> 有"看看学习有多有趣"区块，但图片全为占位</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>颜色系统</strong> Indigo 主色正确，橙色 CTA 偶有使用</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>Claymorphism</strong> 有圆角，无双阴影，整体偏平</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>课程图片</strong> 大量"？？？？"占位，视觉完成度打折严重</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>QR码</strong> 缺失</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Grok · Playful</div><div class="model-sub">图6</div></div>
+      <span class="score-badge score-c">C+ · 42分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>定价展示</strong> ¥39/¥49/¥59 课程价格清晰，是唯一展示价格的</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>QR码</strong> 有"扫码下载"二维码区块，prompt 要求项</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>平台标识</strong> App Store + 谷歌 Play + 小红书 本地化做得好</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>设备 mockup</strong> 有手机框但偏大，样式生硬</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>Claymorphism</strong> CTA 渐变块颜色偏重，不够"软"</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>截图轮播</strong> 无，缺少 App 内截图展示</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>课程图片</strong> 同样为问号占位，未使用 placehold.co</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Kimi · PlayfulLearn</div><div class="model-sub">图3</div></div>
+      <span class="score-badge score-c">C · 40分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>5段结构</strong> 区块划分最多，有"明星课程"独立区块</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>QR码</strong> 有"Scan Me"二维码区块</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>色彩</strong> 黄色/蓝色/紫色混用，偏离 Indigo 主色体系</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>截图区</strong> 有4栏应用场景但全为占位</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>Claymorphism</strong> 黄色卡片圆润感对，但其他区块失控</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>图片占位</strong> 大量问号，placehold.co 未使用</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>字体</strong> 中文优先显示，Fredoka 标题特征不明显</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">EduPlay EN 原版</div><div class="model-sub">图1（参照）</div></div>
+      <span class="score-badge score-c">C · 40分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>5段结构</strong> 5个内容区块最完整，结构最接近 prompt</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>课程色块</strong> 5色横排是 Claymorphism 最接近的表达</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>QR码</strong> 底部 CTA 区有"Scan Me"</span></div>
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>评价区</strong> 用户头像+引用格式规范</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>设备 mockup</strong> 有手机框但屏幕内容仅为纯色填充</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>Claymorphism</strong> 圆角对，但双阴影/厚边框不足</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>截图轮播</strong> 无 carousel，prompt 明确要求</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Deepseek · LearnPlay</div><div class="model-sub">图4</div></div>
+      <span class="score-badge score-c">C- · 37分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>结构完整</strong> 导航+Hero+课程+评价+CTA 均有</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>颜色</strong> Indigo 主色有，但 Orange Accent 几乎缺失</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>课程卡片</strong> 仅3个，内容偏少，布局空旷</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>设备 mockup</strong> 有框架但视觉质量最低，无屏幕内容</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>Claymorphism</strong> 完全扁平，无任何 3D 感/软阴影</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>截图轮播</strong> 无</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>QR码</strong> 缺失</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Xiaomi · LearnPlay</div><div class="model-sub">图10</div></div>
+      <span class="score-badge score-d">D · 33分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-pass"></span><span class="check-text"><strong>基础结构</strong> 页面区块划分存在</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>颜色</strong> Indigo 有使用，但整体配色方案偏离</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>内容量</strong> 课程卡片仅3个，评价3条，内容极稀疏</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>图片</strong> 所有图片均未渲染，placehold.co 未生效</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>Claymorphism</strong> 无任何风格特征执行</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>截图轮播</strong> 无</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>QR码</strong> 缺失</span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header">
+      <div><div class="model-name">Zhipu · NexusData</div><div class="model-sub">图5</div></div>
+      <span class="score-badge score-f">F · 29分</span>
+    </div>
+    <div class="checks">
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>产品类型</strong> 生成 B2B 数据分析产品，完全偏离教育儿童 App</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>颜色系统</strong> 深蓝深色系，与 #EEF2FF 浅色背景完全相反</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>Claymorphism</strong> 采用深色科技感，与 prompt 风格定义对立</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>字体</strong> 使用等宽/Mono字体，与 Fredoka/Nunito 相反</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>受众定位</strong> 面向工程师，prompt 要求面向儿童家长</span></div>
+      <div class="check-row"><span class="dot dot-fail"></span><span class="check-text"><strong>CTA内容</strong> "Start Free Trial"/"API Integration" 与教育无关</span></div>
+      <div class="check-row"><span class="dot dot-partial"></span><span class="check-text"><strong>结构</strong> 有导航+Hero+功能+评价+CTA，基本骨架存在</span></div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<p class="section-label">prompt 7个核心要求 — 执行率统计</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem;">
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+    <span style="width: 160px; color: var(--color-text-secondary); flex-shrink:0">5段页面结构</span>
+    <div style="flex:1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow:hidden;">
+      <div style="width:80%; height:100%; background:#1D9E75; border-radius:4px;"></div>
+    </div>
+    <span style="font-size:12px; color:var(--color-text-secondary); width:36px; text-align:right">8/10</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+    <span style="width: 160px; color: var(--color-text-secondary); flex-shrink:0">Indigo主色系统</span>
+    <div style="flex:1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow:hidden;">
+      <div style="width:70%; height:100%; background:#1D9E75; border-radius:4px;"></div>
+    </div>
+    <span style="font-size:12px; color:var(--color-text-secondary); width:36px; text-align:right">7/10</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+    <span style="width: 160px; color: var(--color-text-secondary); flex-shrink:0">Orange Accent CTA</span>
+    <div style="flex:1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow:hidden;">
+      <div style="width:60%; height:100%; background:#BA7517; border-radius:4px;"></div>
+    </div>
+    <span style="font-size:12px; color:var(--color-text-secondary); width:36px; text-align:right">6/10</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+    <span style="width: 160px; color: var(--color-text-secondary); flex-shrink:0">设备 Mockup</span>
+    <div style="flex:1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow:hidden;">
+      <div style="width:70%; height:100%; background:#BA7517; border-radius:4px;"></div>
+    </div>
+    <span style="font-size:12px; color:var(--color-text-secondary); width:36px; text-align:right">7/10</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+    <span style="width: 160px; color: var(--color-text-secondary); flex-shrink:0">Claymorphism 风格</span>
+    <div style="flex:1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow:hidden;">
+      <div style="width:20%; height:100%; background:#E24B4A; border-radius:4px;"></div>
+    </div>
+    <span style="font-size:12px; color:var(--color-text-secondary); width:36px; text-align:right">2/10</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+    <span style="width: 160px; color: var(--color-text-secondary); flex-shrink:0">截图轮播区块</span>
+    <div style="flex:1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow:hidden;">
+      <div style="width:10%; height:100%; background:#E24B4A; border-radius:4px;"></div>
+    </div>
+    <span style="font-size:12px; color:var(--color-text-secondary); width:36px; text-align:right">1/10</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+    <span style="width: 160px; color: var(--color-text-secondary); flex-shrink:0">QR 码</span>
+    <div style="flex:1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow:hidden;">
+      <div style="width:40%; height:100%; background:#E24B4A; border-radius:4px;"></div>
+    </div>
+    <span style="font-size:12px; color:var(--color-text-secondary); width:36px; text-align:right">4/10</span>
+  </div>
+</div>
+
+</div>

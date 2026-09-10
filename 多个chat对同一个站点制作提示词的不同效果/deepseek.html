@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Playful Learning - 儿童创意教育平台，让学习像游戏一样有趣。下载App，开启奇妙学习之旅。">
+    <title>Playful Learning · 趣味教育平台</title>
+    <!-- Google Fonts Import -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- RESET & GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 尊重减少动画偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        :root {
+            /* Design System Colors */
+            --color-primary: #4F46E5;
+            --color-on-primary: #FFFFFF;
+            --color-secondary: #818CF8;
+            --color-accent: #EA580C;
+            --color-background: #EEF2FF;
+            --color-foreground: #1E1B4B;
+            --color-muted: #EBEEF8;
+            --color-border: #C7D2FE;
+            --color-destructive: #DC2626;
+            --color-ring: #4F46E5;
+            
+            /* Star gold */
+            --star-gold: #FBBF24;
+            --star-gold-light: #FDE68A;
+            
+            /* Claymorphism Shadows */
+            --shadow-sm: 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-clay: 0px 8px 0px rgba(79, 70, 229, 0.15), 0px 12px 24px -8px rgba(0, 0, 0, 0.2);
+            --shadow-clay-hover: 0px 5px 0px rgba(79, 70, 229, 0.1), 0px 16px 28px -10px rgba(0, 0, 0, 0.2);
+            --border-thick: 3px solid var(--color-border);
+            --radius-card: 24px;
+            --radius-element: 20px;
+            --transition-bounce: all 0.2s ease-out;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .heading-font {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            margin: 80px 0;
+        }
+
+        /* 按钮 & 可点击元素 */
+        button, .btn, a.btn-like, .cursor-pointer {
+            cursor: pointer;
+            transition: var(--transition-bounce);
+        }
+
+        /* 焦点可见 */
+        :focus-visible {
+            outline: 3px solid var(--color-ring);
+            outline-offset: 3px;
+            border-radius: 12px;
+        }
+
+        /* 通用粘土风格卡片 */
+        .clay-card {
+            background-color: white;
+            border: var(--border-thick);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-clay);
+            transition: var(--transition-bounce);
+            overflow: hidden;
+        }
+        .clay-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-clay-hover);
+        }
+
+        /* 按钮风格 */
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+            border: 3px solid var(--color-border);
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 0 #2e25a7;
+            transition: all 0.15s ease;
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #2e25a7;
+        }
+        .btn-accent {
+            background-color: var(--color-accent);
+            color: white;
+            border: 3px solid #FFB77C;
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 0 #b13e04;
+        }
+        .btn-accent:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b13e04;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 3px solid var(--color-primary);
+            border-radius: 60px;
+            padding: 10px 24px;
+            font-weight: 600;
+            color: var(--color-primary);
+            font-family: 'Fredoka', sans-serif;
+        }
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: scale(0.97);
+        }
+
+        /* 星级样式 */
+        .star-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .star-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+        }
+        .rating-number {
+            font-weight: 700;
+            margin-left: 8px;
+            background: var(--color-muted);
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            padding: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 3px solid var(--color-border);
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-shadow: 2px 2px 0 rgba(79,70,229,0.2);
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--color-foreground);
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+        .mobile-download-btn {
+            background: var(--color-accent);
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white !important;
+            border: 2px solid #FFB77C;
+        }
+
+        /* Hero Grid */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .hero-left h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-left p {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            opacity: 0.85;
+        }
+        .store-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0 16px;
+        }
+        .store-btn {
+            background: #1E1B4B;
+            padding: 8px 20px;
+            border-radius: 44px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+            border: 2px solid var(--color-border);
+            box-shadow: 0 6px 0 #0f0e2c;
+        }
+        .store-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0f0e2c;
+        }
+        /* 设备 mockup */
+        .device-mockup {
+            background: white;
+            border-radius: 44px;
+            border: 4px solid var(--color-border);
+            padding: 16px 12px 20px 12px;
+            box-shadow: var(--shadow-clay);
+            background: #f9faff;
+        }
+        .device-screen {
+            background: #E0E7FF;
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #C7D2FE;
+        }
+        .device-screen img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+        .feature-item {
+            background: white;
+            border: 3px solid var(--color-border);
+            border-radius: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-clay);
+            transition: 0.2s;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* 截图轮播 (carousel) */
+        .carousel-section {
+            overflow-x: hidden;
+        }
+        .carousel-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 24px;
+            padding: 20px 4px 32px 4px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+        .carousel-track::-webkit-scrollbar {
+            height: 8px;
+        }
+        .carousel-track::-webkit-scrollbar-track {
+            background: #D9E0F0;
+            border-radius: 10px;
+        }
+        .carousel-track::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 10px;
+        }
+        .screenshot-card {
+            flex: 0 0 260px;
+            background: white;
+            border-radius: 36px;
+            border: 3px solid var(--color-border);
+            padding: 12px;
+            scroll-snap-align: start;
+            box-shadow: var(--shadow-md);
+            transition: 0.2s;
+        }
+        .screenshot-card img {
+            width: 100%;
+            border-radius: 28px;
+            border: 2px solid var(--color-border);
+            background: #F3F4FF;
+        }
+        .device-label {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        .carousel-btn {
+            background: white;
+            border: 3px solid var(--color-border);
+            border-radius: 60px;
+            padding: 10px 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #C7D2FE;
+            cursor: pointer;
+            transition: 0.1s linear;
+        }
+        .carousel-btn:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+        /* 课程卡片 */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+        .course-card {
+            background: white;
+            border-radius: 28px;
+            border: 3px solid var(--color-border);
+            overflow: hidden;
+            box-shadow: var(--shadow-clay);
+        }
+        .course-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--color-border);
+        }
+        .course-info {
+            padding: 20px;
+        }
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        /* 评价区域 */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+        .review-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            border: 3px solid var(--color-border);
+            box-shadow: var(--shadow-clay);
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .avatar {
+            width: 52px;
+            height: 52px;
+            background: var(--color-secondary);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        /* CTA 底部 */
+        .bottom-cta {
+            background: white;
+            border-radius: 48px;
+            border: 4px solid var(--color-border);
+            padding: 48px 32px;
+            margin-bottom: 48px;
+            box-shadow: var(--shadow-clay);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+        }
+        .qr-placeholder {
+            background: #F4F6FF;
+            border-radius: 28px;
+            padding: 16px;
+            text-align: center;
+            border: 3px dashed var(--color-border);
+            min-width: 140px;
+        }
+        .cta-buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 920px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-left .store-buttons {
+                justify-content: center;
+            }
+            .star-rating {
+                justify-content: center;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .bottom-cta {
+                flex-direction: column;
+                text-align: center;
+            }
+            section {
+                margin: 60px 0;
+            }
+            h1 {
+                font-size: 2.4rem !important;
+            }
+        }
+        @media (max-width: 560px) {
+            .container {
+                padding: 0 18px;
+            }
+            .store-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-primary, .btn-accent {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 3px solid var(--color-border);
+            margin-top: 20px;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">🎈 PlayfulLearn</div>
+        <div class="nav-links">
+            <a href="#">首页</a>
+            <a href="#">课程</a>
+            <a href="#">评价</a>
+            <a href="#">教育故事</a>
+            <a href="#" class="mobile-download-btn">下载 App</a>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 + 设备mockup -->
+    <section>
+        <div class="hero-grid">
+            <div class="hero-left">
+                <h1>边玩边学<br>创造未来小天才</h1>
+                <p>互动课程 · 创意游戏 · 趣味挑战 — 让孩子爱上探索的世界</p>
+                <div class="star-rating">
+                    <!-- 4.5 star 展示: 四个全星 + 半星 -->
+                    <svg class="star-icon" viewBox="0 0 24 24" fill="var(--star-gold)" stroke="none"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 24 24" fill="var(--star-gold)" stroke="none"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 24 24" fill="var(--star-gold)" stroke="none"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 24 24" fill="var(--star-gold)" stroke="none"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <!-- 半星 SVG (clipPath一半) -->
+                    <svg class="star-icon" viewBox="0 0 24 24" fill="var(--star-gold)" xmlns="http://www.w3.org/2000/svg">
+                        <defs><clipPath id="halfClip"><rect x="0" y="0" width="12" height="24"/></clipPath></defs>
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="var(--star-gold)" clip-path="url(#halfClip)"/>
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#E5E7EB" />
+                    </svg>
+                    <span class="rating-number">4.8 超高分 (12k+ 评价)</span>
+                </div>
+                <div class="store-buttons">
+                    <a href="#" class="store-btn cursor-pointer">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.85 21.18 10.37 21.95 9.17 22C7.97 22.05 6.99 20.68 6.16 19.43C4.51 16.92 3.24 12.09 5.01 8.87C5.88 7.28 7.5 6.27 9.25 6.23C10.56 6.2 11.8 7.1 12.62 7.1C13.44 7.1 14.96 6.02 16.51 6.18C17.25 6.24 19.14 6.54 20.31 8.19C20.25 8.23 18.08 9.45 18.13 12.09C18.17 14.28 19.82 15.39 19.86 15.42C19.83 15.47 19.08 17.41 18.71 19.5ZM15.6 3.66C16.5 2.66 17.1 1.28 16.96 0C15.76 0.07 14.36 0.8 13.46 1.82C12.64 2.74 11.93 4.13 12.1 5.41C13.38 5.5 14.7 4.76 15.6 3.66Z" fill="white"/></svg>
+                        App Store
+                    </a>
+                    <a href="#" class="store-btn cursor-pointer">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.6 3.6L13.2 12L3.6 20.4V3.6ZM5.4 5.4V18.6L11.4 12L5.4 5.4ZM14.4 14.4L20.4 12L14.4 9.6V14.4ZM12.6 11.4L6.6 5.4H19.2L12.6 11.4Z" fill="white"/></svg>
+                        Google Play
+                    </a>
+                </div>
+                <p style="font-size:0.9rem; margin-top:8px;">⭐ 无广告 · 适合3-12岁 · 每周更新</p>
+            </div>
+            <div class="device-mockup">
+                <div class="device-screen">
+                    <img src="https://placehold.co/320x580/EEF2FF/4F46E5?text=Interactive+App&font=nunito" alt="app screenshot mockup" style="width:100%; border-radius: 24px;">
+                </div>
+                <div style="text-align:center; margin-top:12px;">📱 沉浸式学习体验</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特性区域 (Features with Icons & Clay) -->
+    <section>
+        <h2 class="section-title">✨ 为什么全球家庭选择我们？</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <h3>游戏化教学</h3>
+                <p>每个课程都拥有趣味挑战，积分收集与可爱勋章。</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                <h3>阅读 & 故事库</h3>
+                <p>海量双语绘本，激发想象力与语言能力。</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8"><path d="M12 2v4M12 22v-4M4 12H2M6 12H4M20 12h-2M22 12h-2M19.07 4.93l-2.83 2.83M4.93 19.07l2.83-2.83M19.07 19.07l-2.83-2.83M4.93 4.93l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <h3>创造力工坊</h3>
+                <p>绘画、音乐、编程启蒙，鼓励自我表达。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 截图轮播 (Carousel) 带设备边框-->
+    <section>
+        <h2 class="section-title">📸 童趣学习瞬间</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn" id="scrollLeftBtn" aria-label="向左滚动">←</button>
+            <div class="carousel-track" id="carouselTrack">
+                <div class="screenshot-card"><img src="https://placehold.co/240x460/EBEEF8/4F46E5?text=识字游戏&font=nunito" alt="game1"><div class="device-label">📖 互动故事</div></div>
+                <div class="screenshot-card"><img src="https://placehold.co/240x460/FDE68A/EA580C?text=数学大冒险&font=nunito" alt="game2"><div class="device-label">🧮 数学探险</div></div>
+                <div class="screenshot-card"><img src="https://placehold.co/240x460/C7D2FE/4F46E5?text=创意绘画&font=nunito" alt="game3"><div class="device-label">🎨 艺术画廊</div></div>
+                <div class="screenshot-card"><img src="https://placehold.co/240x460/EEF2FF/818CF8?text=科学实验室&font=nunito" alt="game4"><div class="device-label">🔬 小小科学家</div></div>
+                <div class="screenshot-card"><img src="https://placehold.co/240x460/FEF3C7/EA580C?text=音乐工坊&font=nunito" alt="game5"><div class="device-label">🎵 节奏派对</div></div>
+            </div>
+            <button class="carousel-btn" id="scrollRightBtn" aria-label="向右滚动">→</button>
+        </div>
+    </section>
+
+    <!-- 课程卡片区域 -->
+    <section>
+        <h2 class="section-title">📚 明星课程推荐</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <img class="course-img" src="https://placehold.co/400x200/FFFFFF/4F46E5?text=思维逻辑+Creativity&font=nunito" alt="course">
+                <div class="course-info">
+                    <h3 class="course-title">小小数学家</h3>
+                    <p>🔢 逻辑思维 · 趣味数独 · 互动挑战</p>
+                    <div class="star-rating" style="margin-top: 12px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--star-gold)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><span>4.9 (2300+ 学员)</span></div>
+                </div>
+            </div>
+            <div class="course-card">
+                <img class="course-img" src="https://placehold.co/400x200/EBEEF8/EA580C?text=Story+World&font=nunito" alt="course">
+                <div class="course-info">
+                    <h3 class="course-title">绘本小作家</h3>
+                    <p>📖 双语阅读 + 创作自己的故事</p>
+                    <div class="star-rating" style="margin-top: 12px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--star-gold)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><span>4.8 (1800+ 评价)</span></div>
+                </div>
+            </div>
+            <div class="course-card">
+                <img class="course-img" src="https://placehold.co/400x200/FDE68A/818CF8?text=小小科学家&font=nunito" alt="course">
+                <div class="course-info">
+                    <h3 class="course-title">STEAM 发明家</h3>
+                    <p>⚙️ 实验探索 + 创意机器人编程</p>
+                    <div class="star-rating" style="margin-top: 12px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--star-gold)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><span>4.9 (3.1k 家长推荐)</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学生评价区域 (Reviews + Ratings) -->
+    <section>
+        <h2 class="section-title">💬 来自全球家庭的喜爱</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="avatar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white"><circle cx="12" cy="8" r="4" stroke="white"/><path d="M5 20v-2a7 7 0 0 1 14 0v2" stroke="white"/></svg></div>
+                    <div><strong>Elena 妈妈</strong><div class="star-rating"><svg width="16" height="16" fill="#FBBF24" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg width="16" height="16" fill="#FBBF24"...></svg><svg width="16" height="16" fill="#FBBF24"...></svg><svg width="16" height="16" fill="#FBBF24"...></svg><svg width="16" height="16" fill="#FBBF24"...></svg> 5.0</div></div>
+                </div>
+                <p>“我的女儿超爱这里的数学游戏！每天主动要求学习，粘土风格界面孩子特别喜欢，已经推荐给幼儿园全班！”</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><div class="avatar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><strong>张爸爸</strong><div class="star-rating">⭐⭐⭐⭐⭐ 5.0</div></div></div>
+                <p>“课程画面太可爱了！而且没有广告，孩子专注力提升很多。客服响应也超快，五星强烈推荐！”</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><div class="avatar"><svg width="28" height="28" fill="none" stroke="white" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"/><path d="M18 20v-2c0-2.21-1.79-4-4-4h-4c-2.21 0-4 1.79-4 4v2"/></svg></div><div><strong>Sarah老师</strong><div class="star-rating">⭐⭐⭐⭐½ 4.8</div></div></div>
+                <p>“作为国际幼儿园老师，我发现他们的内容设计真正符合儿童认知发展，STEAM课程特别惊喜！”</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部CTA + 二维码 + 下载按钮 -->
+    <div class="bottom-cta">
+        <div>
+            <h2 style="font-size: 1.8rem;">🚀 开启趣味学习之旅</h2>
+            <p style="margin: 12px 0 20px 0;">下载 PlayfulLearn App，获得7天免费试用！</p>
+            <div class="cta-buttons-group">
+                <a href="#" class="btn-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.85 21.18 10.37 21.95 9.17 22C7.97 22.05 6.99 20.68 6.16 19.43C4.51 16.92 3.24 12.09 5.01 8.87C5.88 7.28 7.5 6.27 9.25 6.23C10.56 6.2 11.8 7.1 12.62 7.1C13.44 7.1 14.96 6.02 16.51 6.18C17.25 6.24 19.14 6.54 20.31 8.19C20.25 8.23 18.08 9.45 18.13 12.09C18.17 14.28 19.82 15.39 19.86 15.42C19.83 15.47 19.08 17.41 18.71 19.5Z"/></svg> App Store</a>
+                <a href="#" class="btn-accent"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M3.6 3.6L13.2 12L3.6 20.4V3.6ZM5.4 5.4V18.6L11.4 12L5.4 5.4ZM14.4 14.4L20.4 12L14.4 9.6V14.4ZM12.6 11.4L6.6 5.4H19.2L12.6 11.4Z"/></svg> Google Play</a>
+            </div>
+        </div>
+        <div class="qr-placeholder">
+            <img src="https://placehold.co/140x140/EEF2FF/4F46E5?text=Scan+Me&font=nunito" alt="QR 占位" style="width:100%; border-radius: 20px;">
+            <p style="margin-top: 12px; font-weight: 600;">扫码下载移动版</p>
+        </div>
+    </div>
+    <footer>
+        <p>© 2025 PlayfulLearn — 让每个孩子享受学习的乐趣 | 隐私政策 | 服务条款</p>
+    </footer>
+</div>
+
+<script>
+    // 简单的轮播滚动控制 (原生JS)
+    const track = document.getElementById('carouselTrack');
+    const leftBtn = document.getElementById('scrollLeftBtn');
+    const rightBtn = document.getElementById('scrollRightBtn');
+    if (track && leftBtn && rightBtn) {
+        leftBtn.addEventListener('click', () => {
+            track.scrollBy({ left: -280, behavior: 'smooth' });
+        });
+        rightBtn.addEventListener('click', () => {
+            track.scrollBy({ left: 280, behavior: 'smooth' });
+        });
+    }
+</script>
+</body>
+</html>

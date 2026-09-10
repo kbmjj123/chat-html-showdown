@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playful • 快乐学习</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@300;400;500;600;700&amp;display=swap');
+
+        :root {
+            --color-primary: #4F46E5;
+            --color-on-primary: #FFFFFF;
+            --color-secondary: #818CF8;
+            --color-accent: #EA580C;
+            --color-background: #EEF2FF;
+            --color-foreground: #1E1B4B;
+            --color-muted: #EBEEF8;
+            --color-border: #C7D2FE;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', system-ui, sans-serif;
+            background: var(--color-background);
+            color: var(--color-foreground);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+        }
+
+        .clay {
+            background: #FFFFFF;
+            border: 4px solid var(--color-border);
+            border-radius: 28px;
+            box-shadow: 
+                12px 12px 24px rgba(79, 70, 229, 0.12),
+                -8px -8px 20px rgba(255, 255, 255, 0.9),
+                inset 4px 4px 8px rgba(255,255,255,0.6),
+                inset -4px -4px 8px rgba(199, 210, 254, 0.4);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .clay:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                16px 16px 32px rgba(79, 70, 229, 0.18),
+                -10px -10px 24px rgba(255, 255, 255, 0.95);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 4px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            border-color: #6366F1;
+        }
+
+        .btn-primary:hover {
+            background: #4338CA;
+            transform: scale(1.05);
+        }
+
+        .btn-accent {
+            background: var(--color-accent);
+            color: white;
+            border-color: #F97316;
+        }
+
+        .btn-accent:hover {
+            background: #C2410C;
+            transform: scale(1.05);
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 4px solid var(--color-border);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HERO */
+        .hero {
+            padding-top: 120px;
+            padding-bottom: 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--color-foreground);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            color: #4338CA;
+            max-width: 420px;
+        }
+
+        .device-mockup {
+            position: relative;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .device-mockup img {
+            width: 100%;
+            border-radius: 48px;
+            border: 14px solid #1E1B4B;
+            box-shadow: 20px 30px 40px rgba(0,0,0,0.25);
+        }
+
+        /* COURSES */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .course-card {
+            padding: 28px;
+            height: 100%;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            border: 3px solid var(--color-border);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #F59E0B;
+            font-weight: 600;
+            margin: 12px 0;
+        }
+
+        /* REVIEWS */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        .review-card {
+            padding: 32px;
+        }
+
+        .stars {
+            color: #F59E0B;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        /* DOWNLOAD BAR */
+        .download-bar {
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .store-btns {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .store-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #000;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 16px;
+            text-align: left;
+            font-size: 1rem;
+            border: 3px solid #fff;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1E1B4B;
+            color: #E0E7FF;
+            padding: 80px 0 40px;
+        }
+
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #000;
+            border: 6px solid #4F46E5;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 100px;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; height: 80px;">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 2rem; font-weight: 700; color: var(--color-primary);">
+                <span style="font-size: 2.4rem;">🧸</span>
+                <span>Playful</span>
+            </div>
+            
+            <div style="display: flex; gap: 32px; font-weight: 500; font-size: 1.1rem;">
+                <a href="#" style="color: var(--color-foreground); text-decoration: none;">课程</a>
+                <a href="#" style="color: var(--color-foreground); text-decoration: none;">特色</a>
+                <a href="#" style="color: var(--color-foreground); text-decoration: none;">故事</a>
+                <a href="#" style="color: var(--color-foreground); text-decoration: none;">家长反馈</a>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <a href="#" class="btn btn-primary" style="padding: 10px 24px; font-size: 1rem;">下载 App</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero container">
+        <div class="hero-content">
+            <h1>让孩子爱上学习<br>像玩游戏一样快乐！</h1>
+            <p>3-12岁专属趣味学习平台<br>互动课程 · 冒险故事 · 实时反馈</p>
+            
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+                <a href="#" class="btn btn-accent">
+                    <span>📱</span>
+                    <span>立即下载</span>
+                </a>
+                <a href="#" class="btn btn-primary">
+                    探索课程
+                </a>
+            </div>
+
+            <div style="margin-top: 48px; display: flex; align-items: center; gap: 24px; justify-content: center;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="display: flex; color: #F59E0B;">★★★★★</div>
+                    <div>
+                        <strong>4.9</strong><br>
+                        <small>来自 12,458 位家长</small>
+                    </div>
+                </div>
+                
+                <div class="clay" style="padding: 12px 28px; font-size: 1.1rem; font-weight: 600;">
+                    30天免费试用
+                </div>
+            </div>
+        </div>
+
+        <!-- Device Mockup -->
+        <div class="device-mockup">
+            <img src="https://placehold.co/380x680/4F46E5/FFFFFF?text=Playful+App+Screenshot" alt="Playful App on iPhone">
+            <div style="position: absolute; top: -20px; right: -30px; background: white; padding: 12px 20px; border-radius: 9999px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); font-weight: 700; color: var(--color-accent); border: 4px solid #C7D2FE;">
+                🎉 现在开始
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div style="background: white; padding: 20px 0; border-top: 4px solid var(--color-border); border-bottom: 4px solid var(--color-border);">
+        <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; opacity: 0.8;">
+            <div style="font-weight: 600;">苹果 App Store</div>
+            <div style="font-weight: 600;">谷歌 Play</div>
+            <div style="font-weight: 600;">小红书教育榜 Top 3</div>
+            <div style="font-weight: 600;">央视少儿推荐</div>
+        </div>
+    </div>
+
+    <!-- COURSES -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: var(--color-primary);">超多趣味课程 等你探索</h2>
+                <p style="font-size: 1.3rem; max-width: 500px; margin: 0 auto;">每个孩子都有自己的学习节奏</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="clay course-card">
+                    <img src="https://placehold.co/600x300/F472B6/FFFFFF?text=恐龙+科学" alt="恐龙科学">
+                    <h3 style="font-size: 1.6rem; margin-bottom: 8px;">恐龙探险家</h3>
+                    <p style="color: #64748B;">3-6岁 · 科学启蒙</p>
+                    <div class="rating">★★★★☆ <span style="color:#64748B; font-size:0.95rem;">(428)</span></div>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);">¥39<span style="font-size:0.8rem; font-weight:400;">/月</span></div>
+                        <a href="#" class="btn btn-primary" style="padding: 12px 28px; font-size: 1rem;">立即学习</a>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="clay course-card">
+                    <img src="https://placehold.co/600x300/22C55E/FFFFFF?text=英语+冒险" alt="英语冒险">
+                    <h3 style="font-size: 1.6rem; margin-bottom: 8px;">小小英语侦探</h3>
+                    <p style="color: #64748B;">5-9岁 · 沉浸式英语</p>
+                    <div class="rating">★★★★★ <span style="color:#64748B; font-size:0.95rem;">(892)</span></div>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);">¥49<span style="font-size:0.8rem; font-weight:400;">/月</span></div>
+                        <a href="#" class="btn btn-primary" style="padding: 12px 28px; font-size: 1rem;">立即学习</a>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="clay course-card">
+                    <img src="https://placehold.co/600x300/8B5CF6/FFFFFF?text=编程+乐园" alt="编程乐园">
+                    <h3 style="font-size: 1.6rem; margin-bottom: 8px;">代码魔法乐园</h3>
+                    <p style="color: #64748B;">7-12岁 · 少儿编程</p>
+                    <div class="rating">★★★★☆ <span style="color:#64748B; font-size:0.95rem;">(312)</span></div>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);">¥59<span style="font-size:0.8rem; font-weight:400;">/月</span></div>
+                        <a href="#" class="btn btn-primary" style="padding: 12px 28px; font-size: 1rem;">立即学习</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>家长和孩子都爱它</h2>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="clay review-card">
+                    <div class="stars">★★★★★</div>
+                    <p style="font-size: 1.15rem; margin-bottom: 24px;">“我家6岁的女儿每天主动要求打开App学习，现在连英语儿歌都会唱了！界面超级可爱，孩子完全沉浸其中。”</p>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="width: 48px; height: 48px; background: #F472B6; border-radius: 9999px;"></div>
+                        <div>
+                            <strong>李女士</strong><br>
+                            <small>上海 · 女儿6岁</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clay review-card">
+                    <div class="stars">★★★★★</div>
+                    <p style="font-size: 1.15rem; margin-bottom: 24px;">“编程课程设计得特别好，儿子从一开始的抗拒到现在的每天主动练习。老师反馈也很及时，性价比很高！”</p>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="width: 48px; height: 48px; background: #22C55E; border-radius: 9999px;"></div>
+                        <div>
+                            <strong>张先生</strong><br>
+                            <small>北京 · 儿子9岁</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clay review-card">
+                    <div class="stars">★★★★☆</div>
+                    <p style="font-size: 1.15rem; margin-bottom: 24px;">“作为家长最喜欢的是学习报告，清晰直观，还能看到孩子每一天的进步。强烈推荐给3-8岁的小朋友！”</p>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="width: 48px; height: 48px; background: #A78BFA; border-radius: 9999px;"></div>
+                        <div>
+                            <strong>王女士</strong><br>
+                            <small>广州 · 儿子5岁</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD CTA -->
+    <section class="download-bar">
+        <div class="container">
+            <h2 style="font-size: 3rem; color: white; margin-bottom: 16px;">现在就带孩子开启快乐学习之旅！</h2>
+            <p style="font-size: 1.4rem; max-width: 600px; margin: 0 auto 40px;">30天免费试用 · 随时取消</p>
+            
+            <div class="store-btns">
+                <a href="#" class="store-btn">
+                    <span style="font-size: 2rem;"></span>
+                    <div>
+                        <small style="font-size: 0.8rem;">Download on the</small><br>
+                        <strong>App Store</strong>
+                    </div>
+                </a>
+                
+                <a href="#" class="store-btn">
+                    <span style="font-size: 2rem;">▶</span>
+                    <div>
+                        <small style="font-size: 0.8rem;">GET IT ON</small><br>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <div class="qr-code">
+                    扫码下载
+                </div>
+                <p style="margin-top: 16px; opacity: 0.9;">或扫描二维码立即体验</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container" style="text-align: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 2.2rem; color: white; margin-bottom: 32px;">
+                <span>🧸</span>
+                <span style="font-weight: 700;">Playful</span>
+            </div>
+            
+            <p style="opacity: 0.7; max-width: 420px; margin: 0 auto 40px;">
+                让每个孩子在玩耍中成长<br>
+                © 2026 Playful Education. 沪ICP备2026xxxx号
+            </p>
+            
+            <div style="display: flex; justify-content: center; gap: 32px; font-size: 0.95rem; opacity: 0.6;">
+                <a href="#" style="color: inherit; text-decoration: none;">关于我们</a>
+                <a href="#" style="color: inherit; text-decoration: none;">隐私政策</a>
+                <a href="#" style="color: inherit; text-decoration: none;">帮助中心</a>
+                <a href="#" style="color: inherit; text-decoration: none;">联系我们</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll effect for nav
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+        
+        // Respect reduced motion
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.style.setProperty('--transition-duration', '0ms');
+        }
+    </script>
+</body>
+</html>
